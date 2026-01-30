@@ -10,6 +10,12 @@ public class GradeManagement {
         try{  
             System.out.println("Enter number of students: ");
             String number = userInput.next();
+
+            if (number.length() == 0){
+                System.out.println("No spaces allowed.");
+                return;
+            }
+
             boolean validNumber = IsValidNumber(number);
 
              if(!validNumber){
@@ -23,11 +29,13 @@ public class GradeManagement {
 
             // Truncates any decimals if there
             double[] Students = new double[(int)Double.parseDouble(number)];
-            
+
             // Grade is entered per student
             for(int i = 0; i < Students.length; i++){
+                userInput.nextLine();
                 System.out.println("Enter grade for student " + ((int)(i + 1)) + ": ");
                 number = userInput.next();
+
                 validNumber = IsValidNumber(number);
 
                 if(!validNumber){
